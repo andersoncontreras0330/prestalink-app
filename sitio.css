@@ -334,6 +334,7 @@ footer { max-width: 1200px; margin-top: 120px; padding: 56px 24px 44px; }
 .pie-marca > p { margin: 12px 0 0; font-size: 15px; color: var(--suave); }
 .pie-marca .pie-titulo { margin-top: 24px !important; }
 footer .pie-columnas .insignias { margin-top: 12px; }
+footer .pie-columnas .redes { margin-top: 12px; }
 footer .pie-columnas nav { flex-direction: column; align-items: flex-start; row-gap: 11px; }
 footer .pie-columnas nav a { color: var(--suave); }
 footer .pie-columnas nav a:hover { color: var(--texto); text-decoration: none; }
