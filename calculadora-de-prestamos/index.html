@@ -50,6 +50,7 @@
 <label><input type="radio" name="tipo" value="cuota_fija" checked><span>Préstamo fijo</span></label>
 <label><input type="radio" name="tipo" value="nivelada"><span>Cuota nivelada (banco)</span></label>
 <label><input type="radio" name="tipo" value="saldo_decreciente"><span>Abonos a capital</span></label>
+<label><input type="radio" name="tipo" value="capitalizacion"><span>Abonos con capitalización</span></label>
 <label><input type="radio" name="tipo" value="solo_interes"><span>Solo intereses</span></label>
 <label><input type="radio" name="tipo" value="pago_unico"><span>Pago único</span></label>
 <label><input type="radio" name="tipo" value="interes_corrido"><span>Interés corrido</span></label>
@@ -89,13 +90,14 @@
 <article class="hoja guia">
 <section>
 <h2>Cómo se calcula cada tipo</h2>
-<p>El mismo préstamo puede costar distinto según cómo se cobre el interés. Este es uno de RD$10,000 al 2% mensual en 5 meses, calculado en los seis tipos:</p>
+<p>El mismo préstamo puede costar distinto según cómo se cobre el interés. Este es uno de RD$10,000 al 2% mensual en 5 meses, calculado en los siete tipos:</p>
 <div class="tabla"><table>
 <thead><tr><th scope="col">Tipo</th><th scope="col">Cómo se paga</th><th scope="col">Interés total</th><th scope="col">Total</th></tr></thead>
 <tbody>
 <tr><th scope="row">Préstamo fijo</th><td>5 cuotas de RD$2,200.00</td><td>RD$1,000.00</td><td>RD$11,000.00</td></tr>
 <tr><th scope="row">Cuota nivelada (banco)</th><td>5 cuotas de RD$2,121.58</td><td>RD$607.92</td><td>RD$10,607.92</td></tr>
 <tr><th scope="row">Abonos a capital</th><td>RD$2,000 + el interés, cada mes</td><td>RD$600.00</td><td>RD$10,600.00</td></tr>
+<tr><th scope="row">Abonos con capitalización</th><td>Nada en 5 meses: el interés se suma al capital cada mes</td><td>RD$1,048.01</td><td>RD$11,048.01</td></tr>
 <tr><th scope="row">Solo intereses</th><td>4 de RD$200.00 y el capital al final</td><td>RD$1,000.00</td><td>RD$11,000.00</td></tr>
 <tr><th scope="row">Pago único</th><td>Todo a los 150 días</td><td>RD$1,000.00</td><td>RD$11,000.00</td></tr>
 <tr><th scope="row">Interés corrido</th><td>El interés cada mes, el capital al pagar</td><td>RD$1,000.00</td><td>RD$11,000.00</td></tr>
@@ -115,7 +117,7 @@
 </article>
 <h2 class="suelto">Sigue leyendo</h2>
 <ul class="lista guias">
-<li><a href="/guias/como-calcular-el-interes-de-un-prestamo/"><span>Cómo calcular el interés de un préstamo<small>La fórmula y seis formas de cobrar el mismo préstamo.</small></span></a></li>
+<li><a href="/guias/como-calcular-el-interes-de-un-prestamo/"><span>Cómo calcular el interés de un préstamo<small>La fórmula y siete formas de cobrar el mismo préstamo.</small></span></a></li>
 <li><a href="/guias/mora-en-un-prestamo/"><span>Qué es la mora de un préstamo y cómo se calcula<small>Días de gracia, fórmula y un ejemplo.</small></span></a></li>
 <li><a href="/guias/abonos-a-capital/"><span>Abonos a capital: cómo bajan el interés<small>Cuánto interés ahorra cada abono, mes por mes.</small></span></a></li>
 </ul>
@@ -124,7 +126,7 @@
 <div><h2>Lleva tus préstamos en PrestaLink</h2><p>Gratis para quien pide. Para quien presta, 30 días gratis.</p></div>
 <a class="boton" href="#descargas">Descargar la app</a>
 </aside>
-<script type="application/json" id="calc-datos">{"locale":"es","comun":{"periodo":{"diario":"diario","semanal":"semanal","quincenal":"quincenal","mensual":"mensual","anual":"anual"},"periodoFemenino":{"diario":"diaria","semanal":"semanal","quincenal":"quincenal","mensual":"mensual","anual":"anual"},"monedas":{"DOP":"Peso dominicano","USD":"Dólar estadounidense","COP":"Peso colombiano","MXN":"Peso mexicano","ARS":"Peso argentino","CLP":"Peso chileno","PEN":"Sol peruano","EUR":"Euro","VES":"Bolívar"},"paises":{},"metodosDeposito":{},"tiposDocumento":{"cedula":"Cédula","pasaporte":"Pasaporte","licencia":"Licencia de conducir","dni":"DNI","otro":"Otro"},"cadaPeriodo":{"diario":"cada día","semanal":"cada semana","quincenal":"cada quincena","mensual":"cada mes","anual":"cada año"}},"textos":{"total":"Total a pagar","totalEstimado":"Total estimado","cuota":"Cuota","primera":"Primera cuota","ultima":"Última cuota","capital":"Capital","interes":"Interés total","vence":"Último pago","cuotas":"Número de cuotas","dias":"Plazo en días","periodosHasta":"En cuántos {periodos} se pagaría","varios":{"diario":"días","semanal":"semanas","quincenal":"quincenas","mensual":"meses","anual":"años"},"equivale":"{escrita} equivale a {pago}: con esa tasa se calculan las cuotas.","moraFrase":"Una cuota de {cuota} pagada {dias} días tarde suma {mora} de mora: {total}.","verTodas":"Ver las {n} cuotas","verMenos":"Ver menos","copiar":"Copiar","copiado":"Copiado","notas":{"cuota_fija":"El interés se calcula sobre el monto original y todas las cuotas son iguales. Es lo usual entre personas.","nivelada":"La de los bancos (sistema francés): la misma cuota siempre, con el interés sobre lo que falta por pagar.","saldo_decreciente":"El interés se cobra sobre lo que se debe. Se calcula como si abonara lo mismo a capital cada periodo.","solo_interes":"Se paga solo el interés en cada cuota y el capital completo con la última.","pago_unico":"El capital y el interés, juntos en una sola fecha.","interes_corrido":"No vence: el interés corre hasta que se pague. Se calcula como si pagara el interés cada periodo y el capital al final."}},"direccion":"https://prestalink.app/calculadora-de-prestamos/"}</script>
+<script type="application/json" id="calc-datos">{"locale":"es","comun":{"periodo":{"diario":"diario","semanal":"semanal","quincenal":"quincenal","mensual":"mensual","anual":"anual"},"periodoFemenino":{"diario":"diaria","semanal":"semanal","quincenal":"quincenal","mensual":"mensual","anual":"anual"},"monedas":{"DOP":"Peso dominicano","USD":"Dólar estadounidense","COP":"Peso colombiano","MXN":"Peso mexicano","ARS":"Peso argentino","CLP":"Peso chileno","PEN":"Sol peruano","EUR":"Euro","VES":"Bolívar"},"paises":{},"metodosDeposito":{},"tiposDocumento":{"cedula":"Cédula","pasaporte":"Pasaporte","licencia":"Licencia de conducir","dni":"DNI","otro":"Otro"},"cadaPeriodo":{"diario":"cada día","semanal":"cada semana","quincenal":"cada quincena","mensual":"cada mes","anual":"cada año"}},"textos":{"total":"Total a pagar","totalEstimado":"Total estimado","cuota":"Cuota","primera":"Primera cuota","ultima":"Última cuota","capital":"Capital","interes":"Interés total","vence":"Último pago","cuotas":"Número de cuotas","dias":"Plazo en días","periodosHasta":"En cuántos {periodos} se pagaría","varios":{"diario":"días","semanal":"semanas","quincenal":"quincenas","mensual":"meses","anual":"años"},"equivale":"{escrita} equivale a {pago}: con esa tasa se calculan las cuotas.","equivaleMes":"{escrita} equivale a {pago}: este tipo va por meses.","moraFrase":"Una cuota de {cuota} pagada {dias} días tarde suma {mora} de mora: {total}.","verTodas":"Ver las {n} cuotas","verMenos":"Ver menos","copiar":"Copiar","copiado":"Copiado","notas":{"cuota_fija":"El interés se calcula sobre el monto original y todas las cuotas son iguales. Es lo usual entre personas.","nivelada":"La de los bancos (sistema francés): la misma cuota siempre, con el interés sobre lo que falta por pagar.","saldo_decreciente":"El interés se cobra sobre lo que se debe. Se calcula como si abonara lo mismo a capital cada periodo.","capitalizacion":"Como abonos a capital, por meses: el interés que no se paga al cumplirse el mes se suma al capital. Se calcula como si pagara el interés y abonara lo mismo a capital cada mes.","solo_interes":"Se paga solo el interés en cada cuota y el capital completo con la última.","pago_unico":"El capital y el interés, juntos en una sola fecha.","interes_corrido":"No vence: el interés corre hasta que se pague. Se calcula como si pagara el interés cada periodo y el capital al final."}},"direccion":"https://prestalink.app/calculadora-de-prestamos/"}</script>
 </main>
 <footer>
 <div class="pie-columnas">

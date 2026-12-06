@@ -12,13 +12,14 @@ var MOTOR = (function () {
   def('interes', function (exports, require) {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.sumaPorDias = exports.FRECUENCIAS_INTERES = exports.PERIODOS_ANIO = exports.DIAS_PERIODO = void 0;
+exports.sumaPorDias = exports.FRECUENCIAS_INTERES = exports.sinPlan = exports.PERIODOS_ANIO = exports.DIAS_PERIODO = void 0;
 exports.convertirTasa = convertirTasa;
 exports.sumarPeriodos = sumarPeriodos;
 exports.fraccionPrimerPeriodo = fraccionPrimerPeriodo;
 exports.calcularInteres = calcularInteres;
 exports.redondear = redondear;
 exports.planDeCuotas = planDeCuotas;
+exports.periodoDeLosPagos = periodoDeLosPagos;
 exports.estimarSinVencimiento = estimarSinVencimiento;
 exports.moraDeCuota = moraDeCuota;
 exports.repartirAbono = repartirAbono;
@@ -69,7 +70,7 @@ function calcularInteres(e) {
     var _a, _b;
     const porPeriodo = e.capital * (e.tasa / 100);
     const diasDelPeriodo = (_a = exports.DIAS_PERIODO[e.periodo]) !== null && _a !== void 0 ? _a : 30;
-    if (e.modalidad === 'interes_corrido' || e.modalidad === 'saldo_decreciente') {
+    if ((0, exports.sinPlan)(e.modalidad)) {
         return { cerrado: false, periodos: 0, interes: 0, total: e.capital, cuota: 0, primeraCuota: 0, porPeriodo };
     }
     if (e.modalidad === 'pago_unico') {
@@ -145,10 +146,19 @@ function planDeCuotas(e) {
         };
     });
 }
+const sinPlan = (modalidad) => modalidad === 'interes_corrido' || modalidad === 'saldo_decreciente' || modalidad === 'capitalizacion';
+exports.sinPlan = sinPlan;
+function periodoDeLosPagos(modalidad, periodoTasa, elegido) {
+    if (modalidad === 'cuota_fija' || modalidad === 'solo_interes')
+        return elegido !== null && elegido !== void 0 ? elegido : periodoTasa;
+    if (modalidad === 'capitalizacion')
+        return 'mensual';
+    return periodoTasa;
+}
 function estimarSinVencimiento(e, periodos) {
     var _a;
     const n = Math.floor(periodos);
-    if (n < 1 || (e.modalidad !== 'interes_corrido' && e.modalidad !== 'saldo_decreciente'))
+    if (n < 1 || !(0, exports.sinPlan)(e.modalidad))
         return [];
     const desde = (_a = e.desde) !== null && _a !== void 0 ? _a : hoy();
     const abono = redondear(e.capital / n);
@@ -159,7 +169,7 @@ function estimarSinVencimiento(e, periodos) {
         const capital = e.modalidad === 'interes_corrido'
             ? (ultima ? e.capital : 0)
             : (ultima ? redondear(saldo) : abono);
-        if (e.modalidad === 'saldo_decreciente')
+        if (e.modalidad !== 'interes_corrido')
             saldo = redondear(saldo - capital);
         return { numero: k + 1, vence: sumarPeriodos(desde, e.periodo, k + 1), capital, interes };
     });
@@ -550,7 +560,7 @@ function planPropio(p, pagos, tasas, hoy) {
   // Cómo se mide el plazo de cada tipo.
   const PLAZO = {
     cuota_fija: 'cuotas', nivelada: 'cuotas', solo_interes: 'cuotas',
-    pago_unico: 'dias', interes_corrido: 'periodos', saldo_decreciente: 'periodos',
+    pago_unico: 'dias', interes_corrido: 'periodos', saldo_decreciente: 'periodos', capitalizacion: 'periodos',
   };
   const CON_MORA = { cuota_fija: 1, nivelada: 1, solo_interes: 1, pago_unico: 1 };
   // Cada tipo pide su plazo; se guardan aparte para no perderlos al cambiar.
@@ -598,7 +608,8 @@ function planPropio(p, pagos, tasas, hoy) {
   function leer() {
     const tipo = tipoActual();
     const periodo = $('periodo').value;
-    const pago = PLAZO[tipo] === 'cuotas' ? $('pago').value : periodo;
+    // Con capitalización, siempre por meses (como en la app).
+    const pago = PLAZO[tipo] === 'cuotas' ? $('pago').value : interes.periodoDeLosPagos(tipo, periodo, null);
     const tasa = formato.leerTasa($('tasa').value);
     return {
       tipo, periodo, pago, tasa,
@@ -613,16 +624,17 @@ function planPropio(p, pagos, tasas, hoy) {
 
   function campos(d) {
     const clase = PLAZO[d.tipo];
-    const variosPeriodos = t.varios[d.periodo];
+    const variosPeriodos = t.varios[d.pago];
     $('plazo-etiqueta').textContent = clase === 'cuotas' ? t.cuotas : clase === 'dias' ? t.dias : poner(t.periodosHasta, { periodos: variosPeriodos });
     if ($('plazo').value !== plazos[clase]) $('plazo').value = plazos[clase];
     $('tipo-nota').textContent = t.notas[d.tipo];
     $('campo-pago').hidden = clase !== 'cuotas';
     $('mora').hidden = !CON_MORA[d.tipo];
-    const otra = clase === 'cuotas' && d.pago !== d.periodo && d.tasa > 0 && d.tipo !== 'nivelada';
+    // Fuera de las cuotas, el periodo de los pagos solo cambia en Abonos con capitalización.
+    const otra = d.pago !== d.periodo && d.tasa > 0 && d.tipo !== 'nivelada';
     $('equivale').hidden = !otra;
     if (otra) {
-      $('equivale').textContent = poner(t.equivale, {
+      $('equivale').textContent = poner(clase === 'cuotas' ? t.equivale : t.equivaleMes, {
         escrita: formato.tasaExacta(d.tasa, d.periodo), pago: formato.tasaExacta(d.tasaPago, d.pago),
       });
     }
